@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#f2f5fa"><title>المحفظة | NUMS</title><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="https://unpkg.com/@tonconnect/ui@6.2.1/dist/tonconnect-ui.min.js" integrity="sha384-6xfuRIoLTGqjwjLnaxQ3sxo5Z2zKHcJdaVYzx2DVb3970lchGWg+spPkd0VBoVvr" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#f2f5fa;--card:#ffffff;--ink:#14213d;--muted:#8a97ad;--line:#e8edf5;--blue:#4d6fff;--blue-soft:#edf1ff;--green:#16a374;--green-soft:#e5faf2;--red:#e5484d;--red-soft:#fdeeef;--yellow:#b37d20;--yellow-soft:#fff4dd;--navy:#101b35;--radius:18px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:calc(14px + env(safe-area-inset-top)) 15px 108px}button,input{font:inherit}
+svg{display:block}.ic{width:20px;height:20px}.ic-sm{width:16px;height:16px}.ic-xs{width:13px;height:13px}
+.wrap{max-width:620px;margin:auto}
+.view{display:none}.view.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 1px 16px}
+.topbar h2{font-size:17px;margin:0}
+.profile{display:flex;align-items:center;gap:10px}
+.avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#4d6fff,#31d3c0);color:#fff;box-shadow:0 8px 22px rgba(77,111,255,.3)}
+.profile b{display:block;font-size:14px}.profile small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.iconbtn{border:1px solid var(--line);background:#fff;border-radius:12px;width:38px;height:38px;display:grid;place-items:center;color:#5b6b85;cursor:pointer;box-shadow:0 4px 12px rgba(29,47,84,.05)}
+.iconbtn:active{transform:scale(.94)}
+.balance-card{position:relative;overflow:hidden;direction:ltr;text-align:left;border-radius:24px;padding:22px 20px;color:#fff;background:linear-gradient(125deg,#101b35,#1d3161 60%,#233969);box-shadow:0 16px 42px rgba(16,27,53,.22)}
+.balance-card:after{content:"";position:absolute;right:-60px;top:-80px;width:190px;height:190px;border-radius:50%;border:26px solid rgba(255,255,255,.06)}
+.balance-card .ic{width:22px;height:22px}
+.blabel{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.6px;color:#aebbd4;text-transform:uppercase}
+.blabel .chipcoin{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.14)}
+.balance-card h1{margin:10px 0 12px;font-size:33px;letter-spacing:-.5px;font-weight:900}
+.bsub{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 11px;font-size:11px;color:#c9d5ec}
+.bsub .coin{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#0098EA;color:#fff;font-size:10px;font-weight:900}
+.actions{direction:ltr;display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0 4px}
+.action{border:1px solid var(--line);background:#fff;border-radius:16px;padding:11px 4px 9px;display:grid;justify-items:center;gap:7px;font-size:10.5px;font-weight:800;color:#41506b;cursor:pointer;box-shadow:0 6px 18px rgba(29,47,84,.05)}
+.action:active{transform:scale(.96)}
+.aicon{display:grid;place-items:center;width:38px;height:38px;border-radius:14px;color:#fff;box-shadow:0 6px 16px rgba(16,27,53,.14)}
+.aicon svg{width:19px;height:19px}
+.aicon.send{background:linear-gradient(145deg,#4d6fff,#3b5be0)}
+.aicon.swap{background:linear-gradient(145deg,#8b6cff,#6d4ce0)}
+.aicon.dep{background:linear-gradient(145deg,#1fc08d,#12a374)}
+.aicon.more{background:linear-gradient(145deg,#8b98b3,#6d7a95)}
+.aicon.usdt{background:linear-gradient(145deg,#26a17b,#1c8563);border-radius:12px}
+.aicon.ton{background:linear-gradient(145deg,#0098ea,#0077c2);border-radius:12px}
+.aicon.up{background:linear-gradient(145deg,#ff7a80,#e5484d);border-radius:50%}
+.aicon.down{background:linear-gradient(145deg,#1fc08d,#12a374);border-radius:50%}
+.aicon.up svg,.aicon.down svg{width:15px;height:15px}
+.sechead{direction:ltr;text-align:left;font-size:14px;margin:18px 2px 10px}
+.assets{display:grid;gap:9px}
+.asset{direction:ltr;display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px rgba(29,47,84,.04)}
+.asset b{display:block;font-size:13px}.asset small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.aval{margin-inline-start:auto;text-align:right}.aval b{font-size:13px}.aval small{color:var(--muted)}
+.invite{direction:ltr;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:15px 16px;border-radius:18px;background:linear-gradient(115deg,#edf1ff,#e5faf2);border:1px solid #e2e9ff}
+.invite .ititle{display:flex;align-items:center;gap:10px}
+.invite .igift{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#fff;color:var(--blue);box-shadow:0 4px 12px rgba(77,111,255,.15)}
+.invite b{display:block;font-size:12px}.invite small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.invite button{flex:none;display:flex;align-items:center;gap:6px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:11px;font-weight:900;padding:10px 13px;cursor:pointer;box-shadow:0 6px 16px rgba(77,111,255,.3)}
+.invite button:active{transform:scale(.97)}
+.txhead{direction:ltr;display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
+.txhead h2{font-size:14px;margin:0}
+.link{border:0;background:none;color:var(--blue);font-weight:800;font-size:11px;cursor:pointer}
+.txlist{direction:ltr;display:grid;gap:8px}
+.txday{font-size:10px;font-weight:800;color:var(--muted);margin:8px 2px 2px;text-transform:uppercase;letter-spacing:.5px}
+.tx{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 13px;box-shadow:0 5px 14px rgba(29,47,84,.03)}
+.tx .ticon{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%}
+.tx .tmain{min-width:0}
+.tx .tmain b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .tmeta{display:flex;align-items:center;gap:6px;margin-top:3px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:800;border-radius:999px;padding:3px 8px}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{background:var(--green-soft);color:var(--green)}
+.chip.pend{background:var(--yellow-soft);color:var(--yellow)}
+.chip.bad{background:var(--red-soft);color:var(--red)}
+.tval{margin-inline-start:auto;text-align:right}
+.tval b{display:block;font-size:12.5px;direction:ltr}
+.tval small{color:var(--muted);font-size:9.5px;direction:ltr;display:block;margin-top:2px}
+.plus{color:var(--green)}.minus{color:var(--red)}
+.tabs{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#e9eef6;border-radius:13px;padding:5px;margin-bottom:13px}
+.tab{border:0;border-radius:10px;background:transparent;color:#5b6b85;font-size:11px;font-weight:800;padding:9px 4px;cursor:pointer}
+.tab.active{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(29,47,84,.08)}
+.menu-list{display:grid;gap:9px}
+.menu-item{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;font-size:12.5px;font-weight:800;color:var(--ink);cursor:pointer;text-decoration:none;text-align:right}
+.menu-item:active{transform:scale(.99)}
+.menu-item small{display:block;color:var(--muted);font-size:10px;font-weight:600;margin-top:2px}
+.menu-item .mi{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;color:#fff}
+.mi.blue{background:linear-gradient(145deg,#4d6fff,#3b5be0)}
+.mi.cyan{background:linear-gradient(145deg,#22b8e0,#0e93c4)}
+.mi.gray{background:linear-gradient(145deg,#8b98b3,#6d7a95)}
+.menu-item .arrow{margin-inline-start:auto;color:#b6c0d2}
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);direction:ltr;width:100%;max-width:620px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:40}
+.bn{border:0;background:none;border-radius:12px;display:grid;justify-items:center;gap:3px;padding:6px 2px;font-size:9.5px;font-weight:800;color:#93a0b5;cursor:pointer}
+.bn .ic{width:19px;height:19px}
+.bn.active{color:var(--blue)}
+.sheet-back{position:fixed;inset:0;background:rgba(10,20,40,.45);opacity:0;pointer-events:none;transition:.18s;z-index:50}
+.sheet-back.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;bottom:0;left:50%;transform:translate(-50%,105%);width:100%;max-width:620px;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));transition:.22s ease;z-index:60;box-shadow:0 -14px 44px rgba(16,27,53,.18)}
+.sheet.show{transform:translate(-50%,0)}
+.sheet h3{margin:0 0 4px;font-size:15px}
+.sheet .sub{margin:0 0 14px;color:var(--muted);font-size:11px;line-height:1.7}
+.grab{width:44px;height:5px;border-radius:99px;background:#e2e8f2;margin:0 auto 14px}
+.field-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 7px;font-size:11px;font-weight:800}
+.unit{color:var(--muted);font-size:10px;font-weight:700}
+.inputbox{display:flex;align-items:center;min-height:50px;border:1px solid #dbe3ef;border-radius:13px;background:#f8fafd;padding:0 13px;transition:.15s}
+.inputbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(77,111,255,.12)}
+.inputbox input{width:100%;height:46px;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px;font-weight:800}
+.hint{margin:7px 2px 0;color:var(--muted);font-size:9.5px;line-height:1.7}
+.primary{width:100%;min-height:48px;border:0;border-radius:13px;font-size:12.5px;font-weight:900;cursor:pointer;background:linear-gradient(100deg,#4d6fff,#6d8bff);color:#fff;box-shadow:0 9px 22px rgba(77,111,255,.25);margin-top:14px}
+.primary:active{transform:scale(.99)}.primary:disabled{opacity:.5;cursor:not-allowed}
+.tinfo{margin-top:11px;padding:11px 13px;border-radius:12px;background:var(--blue-soft);color:#41506b;font-size:10.5px;line-height:1.8}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);width:min(92%,540px);display:none;z-index:70;padding:12px 14px;border-radius:13px;font-size:11px;line-height:1.7;text-align:center;box-shadow:0 12px 34px rgba(16,27,53,.2)}
+.toast.show{display:block}
+.toast.error{background:#3a1e26;color:#ffc2c6}
+.toast.ok{background:#12332a;color:#a9efd0}
+.empty{text-align:center;color:var(--muted);font-size:11px;padding:26px 10px}
+.footnote{margin:12px 4px 2px;text-align:center;color:#9aa5b8;font-size:9px;line-height:1.7}
+.footer{text-align:center;padding:6px 14px 0;color:#a5afc0;font-size:9px}
+.stepbar{display:flex;align-items:center;gap:9px;padding:6px 3px 11px;color:#41506b;font-size:12px;font-weight:900}
+.stepnum{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-size:11px}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.method{position:relative;min-height:108px;padding:13px 10px 11px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-align:right;cursor:pointer;transition:transform .15s,border-color .15s;box-shadow:0 6px 18px rgba(29,47,84,.04)}
+.method:active{transform:scale(.98)}
+.method.active{border-color:var(--blue);background:#f6f8ff;box-shadow:0 0 0 1px rgba(77,111,255,.2),0 10px 27px rgba(29,47,84,.08)}
+.method.active:after{content:"✓";position:absolute;top:9px;left:9px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-weight:1000}
+.micon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:10px;border-radius:13px;color:#fff}
+.micon.ton{background:linear-gradient(145deg,#0098ea,#0077c2)}
+.micon.stars{background:linear-gradient(145deg,#a56bff,#7d3ff0)}
+.micon.voda{background:linear-gradient(145deg,#e5484d,#c42830)}
+.method strong{display:block;font-size:11px}.method small{display:block;color:var(--muted);font-size:9px;line-height:1.5;margin-top:4px}
+.panel{margin-top:12px;padding:17px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:0 12px 30px rgba(29,47,84,.05)}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.panelhead h2{font-size:14px;margin:0}
+.tag{padding:5px 8px;border-radius:8px;color:#5b6b85;background:#eef1f7;font-size:9px;font-weight:800}
+.quote{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#f8fafd}
+.qcopy{min-width:0}.qtitle{color:var(--muted);font-size:10px;font-weight:750}
+.qsub{margin-top:4px;color:#41506b;font-size:10.5px;line-height:1.6}
+.qvalue{flex:none;color:var(--green);font-size:17px;font-weight:950;text-align:left;direction:ltr}
+.rate{margin:7px 2px 0;color:var(--muted);font-size:9px;line-height:1.65}
+.walletbox{display:none;margin-top:13px;padding:15px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(155deg,#f6f9ff,#f2fbf8)}
+.walletbox.show{display:block}
+.wallet-title{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:900;margin-bottom:9px}
+.wallet-title .wt{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:linear-gradient(145deg,#0098ea,#0077c2);color:#fff}
+.wallet-info{margin-top:8px;color:var(--muted);font-size:9.5px;line-height:1.8}
+.wallet-chip{display:flex;align-items:center;gap:9px;margin-top:10px;padding:10px 12px;border:1px solid #cfe6f5;border-radius:12px;background:#fff}
+.wallet-chip .wc{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#0098ea,#0077c2);color:#fff}
+.wallet-chip b{display:block;font-size:11px}
+.wallet-chip small{display:block;color:var(--muted);font-size:9.5px;direction:ltr;text-align:left;margin-top:2px}
+.wallet-chip .wlink{margin-inline-start:auto;border:0;background:none;color:var(--red);font-size:9.5px;font-weight:800;cursor:pointer}
+.walletbtn{width:100%;min-height:48px;border:0;border-radius:13px;font-size:12px;font-weight:900;cursor:pointer;margin-top:11px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(100deg,#0098ea,#00b2ff);color:#fff;box-shadow:0 9px 22px rgba(0,152,234,.28)}
+.walletbtn.pay{background:linear-gradient(100deg,#1fc08d,#12a374);box-shadow:0 9px 22px rgba(31,192,141,.28)}
+.walletbtn.link{background:#fff;color:var(--blue);border:1px solid var(--line);box-shadow:none}
+.walletbtn:active{transform:scale(.99)}.walletbtn:disabled{opacity:.5;cursor:not-allowed}
+.proof{display:none;margin-top:13px}.proof.show{display:block}
+.destination{padding:12px;border:1px solid var(--line);border-radius:13px;background:#f8fafd}
+.destrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.destlabel{color:var(--muted);font-size:9.5px}
+.destnum{display:block;margin-top:5px;color:var(--ink);font-size:16px;font-weight:950;letter-spacing:.5px;direction:ltr;text-align:right}
+.copy{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:#fff;color:var(--blue);font-size:9px;font-weight:800;cursor:pointer}
+.upload{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:10px;border:1.5px dashed #b9c6dc;border-radius:12px;background:#f8fafd;color:var(--blue);font-size:10.5px;font-weight:850;cursor:pointer}
+.upload input{display:none}
+.preview{display:none;align-items:center;gap:9px;margin-top:9px;padding:8px;border-radius:11px;background:var(--blue-soft)}
+.preview.show{display:flex}
+.preview img{width:48px;height:48px;object-fit:cover;border-radius:8px}
+.preview span{color:#41506b;font-size:9.5px;line-height:1.5;word-break:break-word}
+.proofnote{margin:8px 2px 0;color:var(--muted);font-size:9px;line-height:1.7}
+.summary{margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#f8fafd}
+.summaryhead{margin-bottom:6px;color:#41506b;font-size:10px;font-weight:900}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;color:var(--muted);font-size:10.5px}
+.srow b{color:var(--ink);text-align:left}
+.srow.total{border-top:1px solid var(--line);margin-top:3px;padding-top:10px}
+.srow.total b{color:var(--green);font-size:14px}
+@media(min-width:560px){body{padding-top:26px}.balance-card{padding:27px 27px 24px}.balance-card h1{font-size:36px}.panel{padding:20px}.method{min-height:116px;padding:15px}}
+</style></head><body>
+<div id="toast" class="toast"></div>
+<main class="wrap">
+
+<section id="view-overview" class="view active">
+  <header class="topbar">
+    <div class="profile"><span class="avatar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div><b>NUMS Wallet</b><small>محفظتك مرتبطة بحساب Telegram</small></div></div>
+    <button class="iconbtn" id="refreshBtn" type="button" title="تحديث"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+  </header>
+  <section class="balance-card">
+    <span class="blabel"><span class="chipcoin"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#67e3d2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span>Total Balance</span>
+    <h1 id="balanceUsd">$ 0.00</h1>
+    <div class="bsub"><span class="coin">◎</span><span id="balanceAlt">≈ 0.00 EGP</span></div>
+  </section>
+  <div class="actions">
+    <button class="action" id="actSend" type="button"><span class="aicon send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>Send</button>
+    <button class="action" id="actSwap" type="button"><span class="aicon swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>Swap</button>
+    <button class="action" id="actDeposit" type="button"><span class="aicon dep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>Deposit</button>
+    <button class="action" id="actMore" type="button"><span class="aicon more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>More</button>
+  </div>
+  <h2 class="sechead">Assets</h2>
+  <div class="assets">
+    <div class="asset"><span class="aicon usdt"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10.5" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/><path d="M6.6 6.9h10.8v2.5h-4.1v1.28c2.5.16 4.3.86 4.3 1.7 0 .85-1.8 1.55-4.3 1.71v3.21h-2.6v-3.21c-2.5-.16-4.3-.86-4.3-1.71 0-.84 1.8-1.54 4.3-1.7V9.4H6.6V6.9zm5.4 5.9c2.15 0 3.7-.33 3.7-.72s-1.55-.72-3.7-.72-3.7.33-3.7.72 1.55.72 3.7.72z" fill="#fff"/></svg></span><div><b>USDT</b><small>رصيد حسابك في البوت</small></div><div class="aval"><b id="usdtAmt">$ 0.00</b><small id="usdtAlt">≈ 0 EGP</small></div></div>
+    <div class="asset"><span class="aicon ton"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10.5" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/><path d="M7.1 8h9.8c.42 0 .66.48.4.81l-4.9 6.3c-.2.26-.6.26-.8 0l-4.9-6.3c-.26-.33-.02-.81.4-.81zm1.6 1.5 3.3 4.3 3.3-4.3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>TON</b><small>شبكة شحن الرصيد</small></div><div class="aval"><b id="tonPrice">—</b><small>TON / USD</small></div></div>
+  </div>
+  <div class="invite">
+    <div class="ititle"><span class="igift"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><div><b>Invite friends and enjoy exclusive rewards</b><small>شارك رابط الدعوة واكسب مكافأة على كل صديق</small></div></div>
+    <button id="inviteBtn" type="button"><svg class="ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Invite Friend</button>
+  </div>
+  <div class="txhead"><h2>Recent Transactions</h2><button class="link" id="seeAll" type="button">See All</button></div>
+  <div id="txRecent" class="txlist"></div>
+</section>
+
+<section id="view-payments" class="view">
+  <header class="topbar"><button class="iconbtn" data-goto="overview" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button><h2>Payments</h2><span style="width:38px"></span></header>
+  <div class="tabs">
+    <button class="tab active" data-filter="all" type="button">All</button>
+    <button class="tab" data-filter="received" type="button">Received</button>
+    <button class="tab" data-filter="sent" type="button">Sent</button>
+  </div>
+  <div id="txAll" class="txlist"></div>
+</section>
+
+<section id="view-services" class="view">
+  <header class="topbar"><button class="iconbtn" data-goto="overview" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button><h2>Deposit</h2><span class="secure" style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:var(--green);background:var(--green-soft);font-size:10px;font-weight:800"><i style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block"></i> جلسة موثقة</span></header>
+  <section class="hero" style="position:relative;overflow:hidden;border-radius:20px;padding:20px;border:1px solid var(--line);background:linear-gradient(125deg,#101b35,#233969);color:#fff;box-shadow:0 14px 36px rgba(16,27,53,.18)">
+    <span class="eyebrow" style="display:inline-flex;align-items:center;gap:7px;color:#67e3d2;font-size:10px;font-weight:900">إضافة رصيد لحسابك</span>
+    <h1 style="font-size:22px;line-height:1.5;margin:8px 0 5px">اختار طريقة الدفع<br>وكملها بخطوات واضحة.</h1>
+    <p style="color:#b8c7e3;font-size:11.5px;line-height:1.8;margin:0">راجع القيمة قبل التأكيد. طلب الشحن مرتبط بحساب Telegram اللي فتح الصفحة.</p>
+  </section>
+  <div class="stepbar"><span class="stepnum">١</span><span>اختار طريقة الدفع</span></div>
+  <div class="methods"><button class="method active" type="button" data-method="ton"><span class="micon ton"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.1 8h9.8c.42 0 .66.48.4.81l-4.9 6.3c-.2.26-.6.26-.8 0l-4.9-6.3c-.26-.33-.02-.81.4-.81z"/><path d="m8.7 9.5 3.3 4.3 3.3-4.3"/></svg></span><strong>TON</strong><small>الدفع من محفظتك</small></button><button class="method" type="button" data-method="stars"><span class="micon stars"><svg class="ic" viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M12 2l2.9 6.26L21.5 9.3l-4.75 4.4 1.15 6.55L12 17.1l-5.9 3.15L7.25 13.7 2.5 9.3l6.6-1.04L12 2z"/></svg></span><strong>Telegram Stars</strong><small>فاتورة رسمية داخل Telegram</small></button><button class="method" type="button" data-method="vodafone"><span class="micon voda"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg></span><strong>Vodafone Cash</strong><small>جنيه مصري مع صورة الإيصال</small></button></div>
+  <section class="panel"><div class="panelhead"><h2 id="panelTitle">٢. مبلغ الشحن</h2><span class="tag" id="methodTag">دفع بالمحفظة</span></div>
+  <div class="field-label"><label id="amountLabel" for="amount">قيمة الرصيد بالدولار</label><span class="unit" id="unitLabel">USD</span></div><div class="inputbox"><input id="amount" inputmode="decimal" type="number" min="0.01" step="0.01" value="10" placeholder="مثال: 10" autocomplete="off"><span class="unit" id="amountSuffix" style="font-weight:900">$</span></div><p class="hint" id="amountHint">اكتب قيمة الرصيد بالدولار. هتشوف مبلغ TON قبل فتح المحفظة.</p>
+  <div class="quote"><div class="qcopy"><div class="qtitle" id="quoteTitle">المبلغ التقريبي للدفع</div><div class="qsub" id="quoteEquivalent">أدخل المبلغ لحساب المقابل</div></div><div class="qvalue" id="quoteUsd">—</div></div><div class="rate" id="quoteRate"></div>
+  <div class="proof" id="proofWrap"><div class="destination"><div class="destrow"><div><span class="destlabel">حوّل المبلغ إلى رقم Vodafone Cash ده قبل رفع الإيصال</span><b class="destnum" id="vodaNumber"></b></div><button class="copy" id="copyNumber" type="button">نسخ الرقم</button></div></div><label class="upload" for="proofFile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg><span id="fileLabel">اختار صورة التحويل أو الإيصال</span><input id="proofFile" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"></label><div class="preview" id="preview"><img id="previewImg" alt="معاينة الإيصال"><span id="previewName"></span></div><p class="proofnote">صورة JPG أو PNG أو WebP واضحة، بحد أقصى ٦ ميجابايت. الطلب بيروح للمراجعة، والرصيد يُضاف بعد الاعتماد.</p></div>
+  <div class="walletbox show" id="walletBox"><div class="wallet-title"><span class="wt"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7H5a2 2 0 0 1 0-4h13a1 1 0 0 1 1 1v3z"/><path d="M3 5v14a2 2 0 0 0 2 2h16V7"/><circle cx="17" cy="14" r="1.4" fill="#fff" stroke="none"/></svg></span>الدفع عبر ربط محفظة TON</div>
+  <div id="walletState"><p class="wallet-info">اربط محفظتك كتطبيق (Tonkeeper أو MyTonWallet أو Wallet في Telegram)؛ راجع مبلغ التحويل ووافق عليه من تطبيق المحفظة نفسها.</p></div>
+  <button id="walletConnect" class="walletbtn" type="button"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>ربط محفظة TON</button>
+  <button id="tonPay" class="walletbtn pay" type="button" disabled style="display:none"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>الدفع من المحفظة</button>
+  <div id="ton-connect" hidden></div></div>
+  <div class="summary"><div class="summaryhead">ملخص الشحن</div><div class="srow"><span>الطريقة</span><b id="summaryMethod">TON</b></div><div class="srow"><span>القيمة المدخلة</span><b id="summaryAmount">10 USD</b></div><div class="srow total"><span>الرصيد المتوقع</span><b id="summaryCredit">—</b></div></div>
+  <button id="submit" class="primary" type="button" style="display:none">إرسال الإيصال للمراجعة</button><p class="footnote">ما تشاركش كود الدخول أو عبارة استرداد المحفظة مع أي حد.</p></section>
+  <footer class="footer">NUMS · شحن مرتبط بحساب Telegram الموثّق</footer>
+</section>
+
+<section id="view-menu" class="view">
+  <header class="topbar"><button class="iconbtn" data-goto="overview" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button><h2>Menu</h2><span style="width:38px"></span></header>
+  <div class="menu-list">
+    <button class="menu-item" id="menuInvite" type="button"><span class="mi blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span><span>دعوة صديق<small>انسخ رابط الدعوة واكسب المكافأة</small></span><span class="arrow">‹</span></button>
+    <a class="menu-item" href="https://t.me/jzaav" target="_blank"><span class="mi cyan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><span>قناة الإثباتات<small>كل عمليات الشحن والبيع الموثقة</small></span><span class="arrow">‹</span></a>
+    <button class="menu-item" id="menuClose" type="button"><span class="mi gray"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span>إغلاق الصفحة<small>العودة إلى محادثة البوت</small></span><span class="arrow">‹</span></button>
+  </div>
+  <p class="footnote">NUMS Wallet · إصدار صفحة الدفع الجديدة</p>
+</section>
+
+<nav class="bottomnav">
+  <button class="bn active" data-goto="overview" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</button>
+  <button class="bn" data-goto="payments" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>Payments</button>
+  <button class="bn" data-goto="services" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>Services</button>
+  <button class="bn" data-goto="menu" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>Menu</button>
+</nav>
+</main>
+
+<div class="sheet-back" id="sheetBack"></div>
+<div class="sheet" id="transferSheet">
+  <div class="grab"></div>
+  <h3>تحويل رصيد</h3>
+  <p class="sub">حوّل رصيدك لمستخدم آخر داخل البوت مباشرة من هنا. عمولة التحويل تُخصم من المبلغ تلقائيًا.</p>
+  <div class="field-label"><label for="tTarget">المستخدم (ID أو @Username)</label></div>
+  <div class="inputbox"><input id="tTarget" type="text" placeholder="مثال: 123456789 أو @user" autocomplete="off"></div>
+  <div class="field-label" style="margin-top:12px"><label for="tAmount">المبلغ بالدولار</label><span class="unit">USD</span></div>
+  <div class="inputbox"><input id="tAmount" inputmode="decimal" type="number" min="0.01" step="0.01" placeholder="مثال: 5" autocomplete="off"><span class="unit" style="font-weight:900">$</span></div>
+  <p class="hint" id="tHint">أدخل المبلغ لعرض الصافي بعد العمولة.</p>
+  <div class="tinfo" id="tInfo">رصيدك الحالي: <b id="tBalance">$ 0.00</b></div>
+  <button id="tSubmit" class="primary" type="button">تأكيد التحويل</button>
+</div>
+
+<script>
+const tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand();}
+const api={{api_urls|tojson}},minStars={{min_stars|tojson}},vodafoneNumber={{vodafone_number|tojson}};
+const wallet={{wallet|tojson}};
+let method='ton',quoteTimer=null,quoteSeq=0,tonUi=null,quoteState=null,amountByMethod={ton:'10',stars:String(minStars),vodafone:''},txFilter='all';
+const ICON_UP='<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+const ICON_DOWN='<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17"/><path d="M16 17H7V8"/></svg>';
+const input=document.getElementById('amount'),proofWrap=document.getElementById('proofWrap'),walletBox=document.getElementById('walletBox'),toast=document.getElementById('toast'),submitButton=document.getElementById('submit'),tonPay=document.getElementById('tonPay'),proofFile=document.getElementById('proofFile'),walletConnect=document.getElementById('walletConnect'),walletState=document.getElementById('walletState');
+const cfg={ton:{name:'TON',tag:'دفع بالمحفظة',label:'قيمة الرصيد بالدولار',unit:'USD',suffix:'$',step:'0.01',min:'0.01',placeholder:'مثال: 10',hint:'اكتب قيمة الرصيد بالدولار. هتشوف مبلغ TON قبل فتح المحفظة.'},stars:{name:'Telegram Stars',tag:'فاتورة Telegram',label:'عدد النجوم',unit:'Stars',suffix:'★',step:'1',min:String(minStars),placeholder:'مثال: 500',hint:'اكتب عدد النجوم؛ هنعرضلك ما يعادلها بالدولار وبعدها نفتح فاتورة رسمية داخل Telegram.'},vodafone:{name:'Vodafone Cash',tag:'تحويل ومراجعة',label:'المبلغ بالجنيه المصري',unit:'EGP',suffix:'جنيه',step:'0.01',min:'1',placeholder:'مثال: 500',hint:'اكتب المبلغ اللي حوّلته بالجنيه وارفع صورة الإيصال للمراجعة.'}};
+function showToast(text,type){toast.textContent=text;toast.className='toast show '+type;clearTimeout(showToast._t);showToast._t=setTimeout(()=>{toast.className='toast';},4200);}
+function money(n){return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function statusChip(s){const v=String(s||'');if(v==='Success')return '<span class="chip ok"><span class="dot"></span>Success</span>';if(v==='Rejected')return '<span class="chip bad"><span class="dot"></span>Rejected</span>';return '<span class="chip pend"><span class="dot"></span>Pending</span>';}
+function renderWallet(){document.getElementById('balanceUsd').textContent='$ '+money(wallet.balance);document.getElementById('balanceAlt').textContent='≈ '+money(wallet.balance*wallet.egp_rate)+' EGP';document.getElementById('usdtAmt').textContent='$ '+money(wallet.balance);document.getElementById('usdtAlt').textContent='≈ '+money(wallet.balance*wallet.egp_rate)+' EGP';document.getElementById('tonPrice').textContent=wallet.ton_price?'$ '+money(wallet.ton_price):'—';document.getElementById('tBalance').textContent='$ '+money(wallet.balance);}
+function txRow(t){const sent=t.direction==='sent';const icon=sent?ICON_UP:ICON_DOWN;const cls=sent?'minus':'plus';const sign=sent?'- ':'+ ';const egp=Math.abs(t.usd)*wallet.egp_rate;return '<div class="tx"><span class="ticon aicon '+(sent?'up':'down')+'">'+icon+'</span><div class="tmain"><b>'+t.title+'</b><div class="tmeta">'+statusChip(t.status)+'</div></div><div class="tval"><b class="'+cls+'">'+sign+money(Math.abs(t.usd))+' USDT</b><small>≈ '+money(egp)+' EGP</small></div></div>';}
+function renderTxList(el,limit){const list=(wallet.transactions||[]).filter(t=>txFilter==='all'||t.direction===txFilter);if(!list.length){el.innerHTML='<p class="empty">لا توجد معاملات بعد.</p>';return;}let html='',lastDay='';const shown=limit?list.slice(0,limit):list;for(const t of shown){const day=dayLabel(t.created_at);if(day&&day!==lastDay){html+='<div class="txday">'+day+'</div>';lastDay=day;}html+=txRow(t);}el.innerHTML=html;}
+function dayLabel(s){if(!s)return '';const d=new Date(String(s).replace(' ','T'));if(isNaN(d))return '';const now=new Date();const d0=new Date(now.getFullYear(),now.getMonth(),now.getDate());const dd=new Date(d.getFullYear(),d.getMonth(),d.getDate());const diff=Math.round((d0-dd)/86400000);if(diff===0)return 'Today';if(diff===1)return 'Yesterday';return d.toLocaleDateString('en-GB',{day:'numeric',month:'long'});}
+function goto(view){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('view-'+view).classList.add('active');document.querySelectorAll('.bottomnav .bn').forEach(b=>b.classList.toggle('active',b.dataset.goto===view));window.scrollTo({top:0});}
+document.querySelectorAll('[data-goto]').forEach(el=>el.addEventListener('click',()=>goto(el.dataset.goto)));
+document.getElementById('seeAll').addEventListener('click',()=>{txFilter='all';document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.filter==='all'));goto('payments');});
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{txFilter=t.dataset.filter;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));renderTxList(document.getElementById('txAll'),0);}));
+document.getElementById('refreshBtn').addEventListener('click',()=>location.reload());
+document.getElementById('actDeposit').addEventListener('click',()=>goto('services'));
+document.getElementById('actSwap').addEventListener('click',()=>showToast('ميزة التبديل قريبًا.','error'));
+document.getElementById('actMore').addEventListener('click',()=>goto('menu'));
+document.getElementById('menuClose').addEventListener('click',()=>{if(tg)tg.close();});
+async function copyText(text,okMsg){try{await navigator.clipboard.writeText(text);showToast(okMsg,'ok');}catch(e){showToast('تعذر النسخ تلقائيًا؛ انسخ الرابط يدويًا: '+text,'error');}}
+document.getElementById('inviteBtn').addEventListener('click',()=>copyText(wallet.referral||'','تم نسخ رابط الدعوة.'));
+document.getElementById('menuInvite').addEventListener('click',()=>copyText(wallet.referral||'','تم نسخ رابط الدعوة.'));
+const sheetBack=document.getElementById('sheetBack'),transferSheet=document.getElementById('transferSheet'),tTarget=document.getElementById('tTarget'),tAmount=document.getElementById('tAmount'),tSubmit=document.getElementById('tSubmit'),tHint=document.getElementById('tHint');
+function openTransfer(){tTarget.value='';tAmount.value='';tHint.textContent='أدخل المبلغ لعرض الصافي بعد العمولة.';tSubmit.disabled=false;tSubmit.textContent='تأكيد التحويل';sheetBack.classList.add('show');transferSheet.classList.add('show');}
+function closeTransfer(){sheetBack.classList.remove('show');transferSheet.classList.remove('show');}
+document.getElementById('actSend').addEventListener('click',openTransfer);
+sheetBack.addEventListener('click',closeTransfer);
+tAmount.addEventListener('input',()=>{const v=Number(tAmount.value);if(!v||v<=0){tHint.textContent='أدخل المبلغ لعرض الصافي بعد العمولة.';return;}const net=v-wallet.commission;tHint.textContent=net>0?('سيصل إلى المستخدم: '+money(net)+' $ بعد عمولة '+money(wallet.commission)+' $'):'المبلغ أصغر من العمولة؛ ارفع القيمة.';});
+tSubmit.addEventListener('click',async()=>{if(!tg||!tg.initData){showToast('افتح الصفحة من داخل بوت NUMS الرئيسي.','error');return;}const target=tTarget.value.trim(),amount=Number(tAmount.value);if(!target){showToast('اكتب ID أو @Username للمستخدم.','error');return;}if(!amount||amount<=0){showToast('أدخل مبلغًا صحيحًا.','error');return;}tSubmit.disabled=true;tSubmit.textContent='جارٍ تنفيذ التحويل…';try{const res=await fetch(api.transfer,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:tg.initData,target,amount})});const data=await res.json();if(!res.ok||!data.ok)throw new Error(data.error||'تعذر تنفيذ التحويل.');wallet.balance=data.balance;renderWallet();wallet.transactions.unshift({kind:'transfer',direction:'sent',title:'Send to: '+(data.receiver_name||target),status:'Success',usd:amount,created_at:new Date().toISOString().slice(0,19).replace('T',' ')});renderTxList(document.getElementById('txRecent'),5);renderTxList(document.getElementById('txAll'),0);closeTransfer();showToast('تم تحويل '+money(amount)+' $ بنجاح. الواصل: '+money(data.final_amount)+' $','ok');}catch(e){showToast(e.message||'تعذر تنفيذ التحويل.','error');tSubmit.disabled=false;tSubmit.textContent='تأكيد التحويل';}});
+function updateSummary(){const c=cfg[method],v=input.value;document.getElementById('summaryMethod').textContent=c.name;document.getElementById('summaryAmount').textContent=v?(v+' '+c.unit):'—';document.getElementById('summaryCredit').textContent=quoteState&&quoteState.usd?(quoteState.usd+' USD'):'—';}
+function setAmountFields(){const c=cfg[method];document.getElementById('panelTitle').textContent=method==='ton'?'٢. مبلغ الشحن':method==='stars'?'٢. عدد النجوم':'٢. قيمة التحويل والإيصال';document.getElementById('methodTag').textContent=c.tag;document.getElementById('amountLabel').textContent=c.label;document.getElementById('unitLabel').textContent=c.unit;document.getElementById('amountSuffix').textContent=c.suffix;document.getElementById('amountHint').textContent=c.hint;input.step=c.step;input.min=c.min;input.placeholder=c.placeholder;document.getElementById('vodaNumber').textContent=vodafoneNumber||'الرقم غير متاح حاليًا';proofWrap.classList.toggle('show',method==='vodafone');walletBox.classList.toggle('show',method==='ton');submitButton.style.display=method==='ton'?'none':'block';submitButton.textContent=method==='stars'?'فتح فاتورة Telegram Stars':'إرسال الإيصال للمراجعة';updateSummary();refreshQuote();}
+async function refreshQuote(){const seq=++quoteSeq;quoteState=null;updateSummary();if(!input.value||Number(input.value)<=0){document.getElementById('quoteUsd').textContent='—';document.getElementById('quoteEquivalent').textContent='أدخل مبلغًا صحيحًا لحساب المقابل';document.getElementById('quoteRate').textContent='';return;}clearTimeout(quoteTimer);quoteTimer=setTimeout(async()=>{try{if(!tg||!tg.initData)throw new Error('افتح الصفحة من داخل Telegram.');const res=await fetch(api.quote,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:tg.initData,method,amount:input.value})});const data=await res.json();if(seq!==quoteSeq)return;if(!res.ok||!data.ok)throw new Error(data.error||'تعذر حساب القيمة الآن.');quoteState=data;document.getElementById('quoteTitle').textContent=data.title||'القيمة التقديرية';document.getElementById('quoteUsd').textContent=data.usd?(data.usd+' USD'):'—';document.getElementById('quoteEquivalent').textContent=data.equivalent||'';document.getElementById('quoteRate').textContent=data.rate||'';updateSummary();}catch(e){if(seq===quoteSeq){document.getElementById('quoteUsd').textContent='—';document.getElementById('quoteEquivalent').textContent=e.message||'تعذر حساب القيمة.';document.getElementById('quoteRate').textContent='';}}},260);}
+document.querySelectorAll('.method').forEach(el=>el.addEventListener('click',()=>{amountByMethod[method]=input.value;document.querySelectorAll('.method').forEach(x=>x.classList.remove('active'));el.classList.add('active');method=el.dataset.method;input.value=amountByMethod[method]||'';if(method==='ton'&&!input.value)input.value='10';if(method==='stars'&&!input.value)input.value=String(minStars);toast.className='toast';setAmountFields();}));
+input.addEventListener('input',()=>{amountByMethod[method]=input.value;updateSummary();refreshQuote();});
+document.getElementById('copyNumber').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(vodafoneNumber);showToast('تم نسخ رقم Vodafone Cash.','ok');}catch(e){showToast('تعذر النسخ تلقائيًا؛ اضغط مطولًا على الرقم لنسخه.','error');}});
+proofFile.addEventListener('change',()=>{const f=proofFile.files&&proofFile.files[0];if(!f){document.getElementById('preview').classList.remove('show');document.getElementById('fileLabel').textContent='اختار صورة التحويل أو الإيصال';return;}if((f.type&&!/^image\/(jpeg|png|webp)$/.test(f.type))||f.size>6*1024*1024){proofFile.value='';showToast('اختار صورة JPG أو PNG أو WebP أقل من ٦ ميجابايت.','error');return;}document.getElementById('fileLabel').textContent='تم اختيار صورة الإيصال';document.getElementById('previewImg').src=URL.createObjectURL(f);document.getElementById('previewName').textContent=f.name;document.getElementById('preview').classList.add('show');});
+function bytesToBase64(bytes){let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);return btoa(binary);}function commentBocBase64(text){const textBytes=new TextEncoder().encode(text);if(textBytes.length>110)throw new Error('تعليق الفاتورة أطول من الحد المدعوم.');const body=new Uint8Array(4+textBytes.length);body.set(textBytes,4);const cell=new Uint8Array(2+body.length);cell[0]=0;cell[1]=body.length*2;cell.set(body,2);const boc=new Uint8Array(4+7+cell.length);boc.set([0xb5,0xee,0x9c,0x72,0x01,0x01,0x01,0x01,0x00,cell.length,0x00]);boc.set(cell,11);return bytesToBase64(boc);}
+function shortAddr(a){return a?a.slice(0,6)+'…'+a.slice(-6):'';}
+function renderWalletState(w){if(w){const name=(w.device&&w.device.app)&&w.device.app||'محفظة TON';walletState.innerHTML='<div class="wallet-chip"><span class="wc"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7H5a2 2 0 0 1 0-4h13a1 1 0 0 1 1 1v3z"/><path d="M3 5v14a2 2 0 0 0 2 2h16V7"/><circle cx="17" cy="14" r="1.4" fill="#fff" stroke="none"/></svg></span><div><b>'+name+' متصلة</b><small>'+shortAddr(w.account.address)+'</small></div><button class="wlink" id="walletUnlink" type="button">فصل</button></div>';document.getElementById('walletUnlink').addEventListener('click',()=>{if(tonUi)tonUi.disconnect();});walletConnect.style.display='none';tonPay.style.display='flex';tonPay.disabled=!(input.value&&Number(input.value)>0);}else{walletState.innerHTML='<p class="wallet-info">اربط محفظتك كتطبيق (Tonkeeper أو MyTonWallet أو Wallet في Telegram)؛ راجع مبلغ التحويل ووافق عليه من تطبيق المحفظة نفسها.</p>';walletConnect.style.display='flex';tonPay.style.display='none';tonPay.disabled=true;}}
+async function initTonConnect(){const lib=window.TON_CONNECT_UI;if(!lib||!lib.TonConnectUI){walletState.innerHTML='<p class="wallet-info">تعذر تحميل مكوّن ربط المحافظ. أعد فتح الصفحة بعد قليل.</p>';walletConnect.disabled=true;return;}try{tonUi=new lib.TonConnectUI({manifestUrl:api.manifest});tonUi.onStatusChange(w=>{renderWalletState(w);});const saved=await tonUi.connectionRestored;if(saved)renderWalletState(tonUi.wallet);}catch(e){walletState.innerHTML='<p class="wallet-info">تعذر تهيئة المحفظة. تحقق من الاتصال ثم أعد فتح الصفحة.</p>';}}
+walletConnect.addEventListener('click',async()=>{if(!tonUi){showToast('مكوّن ربط المحافظ غير جاهز. أعد فتح الصفحة.','error');return;}await tonUi.openModal();});
+async function payTon(){if(!tg||!tg.initData){showToast('افتح الصفحة من زر شراء الرصيد داخل البوت الرئيسي.','error');return;}if(!input.value||Number(input.value)<=0){showToast('أدخل قيمة صحيحة بالدولار.','error');return;}if(!tonUi){showToast('مكوّن المحفظة غير جاهز. أعد فتح الصفحة.','error');return;}if(!tonUi.wallet){await tonUi.openModal();return;}tonPay.disabled=true;tonPay.textContent='جارٍ تجهيز طلب المحفظة…';try{const res=await fetch(api.tonInvoice,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:tg.initData,amount:input.value})});const invoice=await res.json();if(!res.ok||!invoice.ok)throw new Error(invoice.error||'تعذر تجهيز طلب TON.');document.getElementById('quoteUsd').textContent=invoice.usd+' USD';document.getElementById('quoteEquivalent').textContent='المبلغ المطلوب: '+invoice.ton+' TON';document.getElementById('quoteRate').textContent='السعر عند تجهيز الطلب: '+invoice.ton_price+' USD لكل TON';const payload=commentBocBase64(invoice.comment);await tonUi.sendTransaction({validUntil:Math.floor(Date.now()/1000)+300,network:'-239',messages:[{address:invoice.recipient,amount:invoice.amount_nanotons,payload}]});showToast('اتفتح طلب التحويل في محفظتك. الرصيد يُضاف بعد التحقق من المعاملة على الشبكة.','ok');tonPay.innerHTML='تم إرسال الطلب للمحفظة';}catch(e){showToast(e.message||'لم تكتمل العملية؛ يمكنك المحاولة مجددًا.','error');tonPay.disabled=!tonUi.wallet;tonPay.innerHTML='الدفع من المحفظة';}}
+tonPay.addEventListener('click',payTon);
+submitButton.addEventListener('click',async()=>{if(!tg||!tg.initData){showToast('افتح الصفحة من زر شراء الرصيد داخل البوت الرئيسي.','error');return;}if(method==='stars'&&typeof tg.openInvoice!=='function'){showToast('حدّث تطبيق Telegram لإتمام الدفع داخل الصفحة.','error');return;}if(!input.value||Number(input.value)<=0){showToast('أدخل قيمة صحيحة.','error');return;}if(method==='stars'&&Number(input.value)<minStars){showToast('الحد الأدنى هو '+minStars+' نجمة.','error');return;}if(method==='vodafone'&&(!proofFile.files||!proofFile.files[0])){showToast('حوّل المبلغ للرقم الظاهر ثم أرفق صورة الإيصال.','error');proofFile.click();return;}submitButton.disabled=true;submitButton.textContent=method==='stars'?'جارٍ إنشاء الفاتورة…':'جارٍ إرسال الإيصال…';try{let res;if(method==='stars'){res=await fetch(api.starsInvoice,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:tg.initData,amount:input.value})});}else{const fd=new FormData();fd.append('init_data',tg.initData);fd.append('method','vodafone');fd.append('amount',input.value);fd.append('proof',proofFile.files[0]);res=await fetch(api.submit,{method:'POST',body:fd});}const data=await res.json();if(!res.ok||!data.ok)throw new Error(data.error||'تعذر إرسال الطلب.');if(method==='stars'){if(!data.invoice_url)throw new Error('تعذر تجهيز رابط فاتورة Stars.');submitButton.textContent='جارٍ فتح فاتورة Telegram…';tg.openInvoice(data.invoice_url,(status)=>{if(status==='paid'){showToast('أكد Telegram دفعك. جاري إضافة الرصيد لحسابك.','ok');submitButton.textContent='تم الدفع';submitButton.disabled=true;}else if(status==='cancelled'){showToast('تم إلغاء الدفع؛ لم يتم تأكيد أي خصم.','error');submitButton.disabled=false;submitButton.textContent='فتح فاتورة Telegram Stars';}else{showToast('لم تكتمل عملية الدفع. يمكنك المحاولة مرة أخرى.','error');submitButton.disabled=false;submitButton.textContent='فتح فاتورة Telegram Stars';}});return;}else{showToast(data.message||'وصل الإيصال للمراجعة.','ok');submitButton.textContent='تم إرسال الإيصال للمراجعة';}}catch(e){showToast(e.message||'حدث خطأ؛ حاول مجددًا.','error');submitButton.disabled=false;submitButton.textContent=method==='stars'?'فتح فاتورة Telegram Stars':'إرسال الإيصال للمراجعة';}});
+renderWallet();renderTxList(document.getElementById('txRecent'),5);renderTxList(document.getElementById('txAll'),0);
+setAmountFields();initTonConnect();
+</script></body></html>
